@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MagicBlock Academy: Real-Time On-Chain Gaming</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+</head>
+<body>
+    <header id="header">
+        <div class="logo-container" onclick="showSection('home')">
+            <img src="logo.png" alt="MagicBlock Logo" class="logo-img" onerror="this.style.display='none'">
+            <span class="logo-text">MagicBlock Academy</span>
+        </div>
+        <nav>
+            <a href="#home" data-section="home" class="nav-item active">Home</a>
+            <a href="#lessons" data-section="lessons" class="nav-item">Lessons</a>
+            <a href="#flashcards" data-section="flashcards" class="nav-item">Glossary</a>
+            <a href="#library" data-section="library" class="nav-item">Documentation</a>
+            <a href="#certificate" data-section="certificate" class="nav-item">Certificate</a>
+        </nav>
+        <div class="header-streak">
+            <i class="fas fa-fire streak-icon-small"></i>
+            <span id="current-streak-header">0 Days</span>
+        </div>
+    </header>
+
+    <main id="app-container">
+        <!-- HOME SECTION -->
+        <section id="home" class="content-section active">
+            <div class="hero-section section-card">
+                <h1>Build Real-Time On-Chain Games with MagicBlock</h1>
+                <p>Learn MagicBlock—the real-time engine for onchain games and applications on Solana. Enjoy sub-second latency, full composability, and zero transaction fees for end users during gameplay.</p>
+                <div class="hero-sub">
+                    <div class="hero-badge">On Solana</div>
+                    <div class="hero-badge">Real-Time</div>
+                    <div class="hero-badge">Ephemeral Rollups</div>
+                </div>
+                <button class="cta-button" onclick="showSection('lessons')">Start Learning</button>
+            </div>
+
+            <div class="progress-stats section-card">
+                <h2>Your On-Chain Gaming Journey</h2>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <h3>Overall Progress</h3>
+                        <div class="progress-bar-container">
+                            <div id="overall-progress-bar" class="progress-bar" style="width: 0%;"></div>
+                        </div>
+                        <span id="progress-percent">0% Completed (0/6 Lessons Passed)</span>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Learning Streak</h3>
+                        <i class="fas fa-fire streak-icon"></i>
+                        <span id="current-streak">0 Days</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mini-game-container section-card">
+                <h2>Interactive Demo: MagicBlock Device Dashboard</h2>
+                <p>Connect virtual MagicBlock devices, monitor sensor data, and experience real-time IoT communication on the MagicBlocks.io platform.</p>
+                <button class="learn-more-button cta-button" onclick="openDeviceDashboard()">Launch Dashboard</button>
+            </div>
+        </section>
+
+        <!-- LESSONS SECTION -->
+        <section id="lessons" class="content-section hidden">
+            <h1>MagicBlock Academy Curriculum</h1>
+            <div id="lessons-list" class="grid-container"></div>
+        </section>
+
+        <!-- LESSON VIEWER -->
+        <section id="lesson-viewer" class="content-section hidden">
+            <button class="back-button" onclick="showSection('lessons')"><i class="fas fa-arrow-left"></i> Back to Lessons</button>
+            <h2 id="lesson-title"></h2>
+
+            <div class="lesson-content-wrapper section-card">
+                <div class="lesson-progress-bar-container">
+                    <span class="progress-label">Read Progress: <span id="read-progress-percent">0%</span></span>
+                    <div id="lesson-read-progress" class="progress-bar lesson-bar-small" style="width: 0%;"></div>
+                </div>
+
+                <div id="lesson-content-display"></div>
+
+                <div id="lesson-navigation-footer" class="hidden">
+                    <button id="next-lesson-btn" class="cta-button">Go to Next Lesson <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <div id="quiz-area" class="quiz-container hidden section-card">
+                <h3>Quiz Time!</h3>
+                <p>Answer each question step-by-step. You need 4 out of 5 correct to pass and advance.</p>
+
+                <div id="quiz-progress-info">
+                    <span id="quiz-step-indicator">Question 1 of 5</span>
+                </div>
+
+                <div id="quiz-question-display"></div>
+
+                <div id="quiz-navigation">
+                    <button id="quiz-next-btn" class="cta-button">Next Question</button>
+                </div>
+
+                <div id="quiz-results" class="hidden">
+                    <h3>Quiz Results</h3>
+                    <p id="quiz-score"></p>
+                    <div id="quiz-review"></div>
+                    <div id="quiz-hints"></div>
+                    <div class="quiz-result-actions">
+                        <button id="retry-quiz-btn" class="cta-button hidden">Retry Quiz</button>
+                        <button id="finish-quiz-btn" class="cta-button hidden">Back to Lessons</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FLASHCARDS SECTION -->
+        <section id="flashcards" class="content-section hidden">
+            <h1>Web3 Gaming & Ephemeral Rollups Glossary</h1>
+            <p>Master MagicBlock concepts. Click any card to flip.</p>
+            <div id="flashcard-grid" class="grid-container"></div>
+        </section>
+
+        <!-- LIBRARY SECTION -->
+        <section id="library" class="content-section hidden">
+            <h1>MagicBlock Technical Documentation</h1>
+            <p>Deep dive into architecture, Ephemeral Rollups, and the real-time engine.</p>
+            <div id="library-content"></div>
+        </section>
+
+        <!-- CERTIFICATE SECTION -->
+        <section id="certificate" class="content-section hidden">
+            <h1>Your MagicBlock Certification</h1>
+            <div id="certificate-status" class="section-card">
+                <p id="certificate-message">Complete all 6 lessons and quizzes to earn your MagicBlock Academy Certification!</p>
+                <img id="certificate-display" src="certificate.png" alt="MagicBlock Academy Certificate" class="certificate-img hidden" onerror="this.style.display='none'">
+                <button id="download-certificate" class="cta-button hidden">Download Certificate</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- DEVICE DASHBOARD MODAL -->
+    <div id="device-dashboard-modal" class="modal hidden">
+        <div class="modal-content section-card simulator-modal">
+            <span class="modal-close" onclick="closeDeviceDashboard()">&times;</span>
+            <h2>MagicBlock Device Dashboard</h2>
+            <p>Connect and monitor your MagicBlock IoT devices in real-time on the MagicBlocks.io platform.</p>
+
+            <div class="simulator-container">
+                <div class="simulator-header">
+                    <div class="stat-display">
+                        <span class="stat-label">Connected Devices</span>
+                        <span id="device-count" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-display">
+                        <span class="stat-label">Active Sensors</span>
+                        <span id="sensor-count" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-display">
+                        <span class="stat-label">Data Points</span>
+                        <span id="data-point-count" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-display">
+                        <span class="stat-label">Platform</span>
+                        <span id="platform-status" class="stat-value">Ready</span>
+                    </div>
+                </div>
+
+                <div class="device-list-container">
+                    <h3>Your Devices</h3>
+                    <div id="device-list" class="device-items">
+                        <p class="placeholder">No devices connected. Add a device to begin.</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-controls">
+                    <button class="control-btn primary" onclick="addVirtualDevice()">
+                        <i class="fas fa-plus"></i> Add Device
+                    </button>
+                    <button class="control-btn" onclick="simulateSensorData()">
+                        <i class="fas fa-chart-line"></i> Simulate Sensor Data
+                    </button>
+                    <button class="control-btn" onclick="resetDashboard()">
+                        <i class="fas fa-redo"></i> Reset Dashboard
+                    </button>
+                </div>
+
+                <div class="transaction-log">
+                    <h4>Activity Log</h4>
+                    <div id="activity-log-content"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="lesson-completed-notification" class="notification hidden">
+        <span id="completed-message">Lesson X Completed!</span>
+    </div>
+
+    <footer id="footer">
+        <p>MagicBlock Academy | Real-Time On-Chain Gaming | Visit magicblock.gg</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
